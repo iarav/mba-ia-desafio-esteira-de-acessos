@@ -506,7 +506,7 @@ async def _verificar_estado(
         canais = set(esperados["canais"])
         papeis = set(esperados["papeis_nuvem"])
         conforme = (
-            estado["email"] is esperados["email"]
+            estado["email"] == esperados["email"]
             and set(estado["times_github"]) == times
             and {r["canal"]: r["registros"] for r in estado["canais"]}
             == {canal: 1 for canal in canais}
